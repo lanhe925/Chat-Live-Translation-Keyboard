@@ -24,6 +24,7 @@ enum AppGroupConstants {
         static let monthlyTokensUsed = "monthlyTokensUsed"
         static let hasCompletedOnboarding = "hasCompletedOnboarding"
         static let backendURL = "backendURL"
+        static let hasAcceptedTerms = "hasAcceptedTerms"
     }
 
     static let defaultBackendURL = "http://127.0.0.1:3000/translate"

@@ -104,6 +104,11 @@ final class SettingsManager {
         set { defaults?.set(newValue, forKey: AppGroupConstants.Keys.backendURL) }
     }
 
+    var hasAcceptedTerms: Bool {
+        get { defaults?.bool(forKey: AppGroupConstants.Keys.hasAcceptedTerms) ?? false }
+        set { defaults?.set(newValue, forKey: AppGroupConstants.Keys.hasAcceptedTerms) }
+    }
+
     var languagesAreSame: Bool {
         nativeLanguageCode == targetLanguageCode
     }

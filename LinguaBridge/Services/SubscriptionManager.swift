@@ -1,5 +1,6 @@
 import SwiftUI
 import StoreKit
+import UIKit
 
 @MainActor
 final class SubscriptionManager: ObservableObject {
@@ -62,6 +63,12 @@ final class SubscriptionManager: ObservableObject {
             await updateSubscriptionStatus()
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+
+    func showManageSubscriptions() async {
+        if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
+            try? await AppStore.showManageSubscriptions(in: scene)
         }
     }
 

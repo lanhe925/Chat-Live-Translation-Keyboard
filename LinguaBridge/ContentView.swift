@@ -2,14 +2,21 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var showOnboarding = !SettingsManager.shared.hasCompletedOnboarding
+    @State private var showTerms = !SettingsManager.shared.hasAcceptedTerms
+    @State private var showPaywall = false
 
     var body: some View {
         Group {
             if showOnboarding {
                 OnboardingView(isComplete: $showOnboarding)
+            } else if showTerms {
+                TermsAcceptanceView(isAccepted: $showTerms)
             } else {
                 mainTabs
             }
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
         }
     }
 
@@ -19,6 +26,20 @@ struct ContentView: View {
                 .tabItem {
                     Label("Home", systemImage: "house")
                 }
+
+            NavigationStack {
+                HistoryView()
+            }
+            .tabItem {
+                Label("History", systemImage: "clock.arrow.circlepath")
+            }
+
+            NavigationStack {
+                KeyboardSetupView()
+            }
+            .tabItem {
+                Label("Setup", systemImage: "keyboard")
+            }
 
             NavigationStack {
                 SettingsView()
@@ -48,6 +69,26 @@ struct ContentView: View {
 
                     tierCard
 
+                    if !SettingsManager.shared.isPremiumSubscribed {
+                        Button {
+                            showPaywall = true
+                        } label: {
+                            HStack {
+                                Image(systemName: "sparkles")
+                                Text("Upgrade to AI Premium")
+                            }
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(
+                                LinearGradient(colors: [.purple, .blue], startPoint: .leading, endPoint: .trailing)
+                            )
+                            .foregroundStyle(.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                        .padding(.horizontal)
+                    }
+
                     VStack(alignment: .leading, spacing: 12) {
                         quickStep(number: "1", text: "Copy an incoming message in your chat app")
                         quickStep(number: "2", text: "Open LinguaBridge keyboard → Translate Copied Text")
@@ -58,10 +99,18 @@ struct ContentView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .padding(.horizontal)
 
+                    NavigationLink {
+                        AboutView()
+                    } label: {
+                        Label("About LinguaBridge", systemImage: "info.circle")
+                    }
+                    .font(.footnote)
+
                     Button("Replay Onboarding") {
                         showOnboarding = true
                     }
                     .font(.footnote)
+                    .foregroundStyle(.secondary)
                 }
                 .padding(.vertical, 32)
             }

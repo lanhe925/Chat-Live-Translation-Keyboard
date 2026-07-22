@@ -43,6 +43,13 @@ struct SubscriptionView: View {
             }
             .font(.footnote)
 
+            if subscriptionManager.isSubscribed {
+                Button("Manage Subscription") {
+                    Task { await subscriptionManager.showManageSubscriptions() }
+                }
+                .font(.footnote)
+            }
+
             if let error = subscriptionManager.errorMessage {
                 Text(error)
                     .font(.caption)

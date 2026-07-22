@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const { buildSystemPrompt } = require("./lib/prompt");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,37 +12,12 @@ const PROXY_AUTH_TOKEN = process.env.PROXY_AUTH_TOKEN || "dev-token";
 app.use(cors());
 app.use(express.json({ limit: "32kb" }));
 
-function buildSystemPrompt(source, target, tone, relationship) {
-  const toneMap = {
-    casual: "casual and friendly",
-    formal: "formal and professional",
-    flirty: "playful and flirty",
-    direct: "direct and concise",
-  };
-  const relMap = {
-    friend: "close friends",
-    partner: "romantic partners",
-    client: "a business client",
-    mother_in_law: "a mother-in-law",
-    colleague: "work colleagues",
-    stranger: "someone they just met",
-  };
-
-  return (
-    `You are an expert translator. Translate the following text from ${source} to ${target}. ` +
-    `Adjust the translation to sound ${toneMap[tone] || tone}. ` +
-    `The relationship between the sender and receiver is ${relMap[relationship] || relationship}. ` +
-    `Output ONLY the translated text, with no conversational filler.`
-  );
-}
-
 function authMiddleware(req, res, next) {
   const header = req.headers.authorization || "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
   if (!token) {
     return res.status(401).json({ error: "Missing Bearer token" });
   }
-  // In production, validate against your subscription database.
   if (token !== PROXY_AUTH_TOKEN && !token.startsWith("storekit-")) {
     return res.status(403).json({ error: "Invalid subscription token" });
   }
@@ -102,7 +78,11 @@ app.post("/translate", authMiddleware, async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`LinguaBridge proxy listening on http://127.0.0.1:${PORT}`);
-  console.log(`POST /translate  —  health: GET /health`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`LinguaBridge proxy listening on http://127.0.0.1:${PORT}`);
+    console.log(`POST /translate  —  health: GET /health`);
+  });
+}
+
+module.exports = app;

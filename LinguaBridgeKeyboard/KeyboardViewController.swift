@@ -307,6 +307,8 @@ final class KeyboardViewController: UIInputViewController {
 
         if settings.languagesAreSame {
             statusLabel.text = "⚠️ Native and target languages are the same"
+        } else if requiresNetwork(for: tier) && !NetworkMonitor.shared.isConnected {
+            statusLabel.text = "Offline — AI/BYOK needs internet"
         } else {
             statusLabel.text = "Tier: \(tier.displayName)"
         }
@@ -423,6 +425,10 @@ final class KeyboardViewController: UIInputViewController {
             showStatus("Swap languages — native and target are the same")
             return
         }
+        if requiresNetwork(for: settings.effectiveTier) && !NetworkMonitor.shared.isConnected {
+            showStatus("No internet — switch to Free tier for offline")
+            return
+        }
         guard let clipboardText = UIPasteboard.general.string,
               !clipboardText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             showStatus("Clipboard is empty")
@@ -431,10 +437,19 @@ final class KeyboardViewController: UIInputViewController {
 
         KeyboardHaptics.action()
         setLoading(true, message: "Translating incoming…")
+        let tier = settings.effectiveTier
         Task { @MainActor in
             do {
                 let result = try await TranslationManager.shared.translateIncoming(clipboardText)
                 incomingBubble.text = result
+                TranslationHistoryStore.shared.add(
+                    originalText: clipboardText,
+                    translatedText: result,
+                    sourceLanguageCode: settings.targetLanguageCode,
+                    targetLanguageCode: settings.nativeLanguageCode,
+                    direction: .incoming,
+                    tier: tier
+                )
                 setLoading(false)
             } catch {
                 incomingBubble.text = error.localizedDescription
@@ -453,12 +468,16 @@ final class KeyboardViewController: UIInputViewController {
             showStatus("Swap languages — native and target are the same")
             return
         }
+        if requiresNetwork(for: settings.effectiveTier) && !NetworkMonitor.shared.isConnected {
+            showStatus("No internet — switch to Free tier for offline")
+            return
+        }
 
         KeyboardHaptics.action()
         setLoading(true, message: "Translating outgoing…")
+        let tier = settings.effectiveTier
         Task { @MainActor in
             do {
-                let tier = settings.effectiveTier
                 let result: String
                 if tier.supportsToneAndRelationship {
                     result = try await TranslationManager.shared.translateOutgoing(
@@ -470,6 +489,14 @@ final class KeyboardViewController: UIInputViewController {
                     result = try await TranslationManager.shared.translateOutgoing(trimmed)
                 }
                 textDocumentProxy.insertText(result)
+                TranslationHistoryStore.shared.add(
+                    originalText: trimmed,
+                    translatedText: result,
+                    sourceLanguageCode: settings.nativeLanguageCode,
+                    targetLanguageCode: settings.targetLanguageCode,
+                    direction: .outgoing,
+                    tier: tier
+                )
                 draftText = ""
                 isShiftEnabled = false
                 updateShiftAppearance()
@@ -480,6 +507,10 @@ final class KeyboardViewController: UIInputViewController {
                 setLoading(false)
             }
         }
+    }
+
+    private func requiresNetwork(for tier: TranslationTier) -> Bool {
+        tier == .aiPremium || tier == .byok
     }
 
     private func showStatus(_ message: String) {
