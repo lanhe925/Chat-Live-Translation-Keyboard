@@ -5,54 +5,70 @@ A custom iOS keyboard extension for seamless cross-language communication. Trans
 ## Project Structure
 
 ```
-LinguaBridge.xcodeproj/     # Xcode project (open this file)
-LinguaBridge/                 # Main SwiftUI app (settings, onboarding, subscriptions)
-LinguaBridgeKeyboard/         # Custom Keyboard Extension (UIInputViewController)
-LinguaBridgeShared/           # Shared code (App Group constants, settings — Step 2+)
+LinguaBridge.xcodeproj/
+LinguaBridge/                 # Main SwiftUI app
+  Services/                   # SubscriptionManager (StoreKit 2)
+  Views/                      # Onboarding, Settings, Subscription UI
+  Products.storekit           # Local StoreKit testing config
+LinguaBridgeKeyboard/         # Custom Keyboard Extension (UIKit, <40 MB RAM)
+LinguaBridgeShared/           # Shared settings, keychain, translation engines
 ```
 
 ## Requirements
 
 - Xcode 15.4+
 - iOS 17.4+ (Apple Translation framework)
-- Apple Developer account (for App Groups and keyboard extension signing)
+- Apple Developer account (App Groups, Keychain Access Groups, keyboard extension)
 
-## Step 1: Project & Target Setup (Complete)
+## Translation Tiers
 
-### Targets
-
-| Target | Bundle ID | Purpose |
-|--------|-----------|---------|
-| **LinguaBridge** | `com.linguabridge.ios` | Main SwiftUI app |
-| **LinguaBridgeKeyboard** | `com.linguabridge.ios.keyboard` | Custom Keyboard Extension |
-
-### App Group
-
-Both targets share settings via:
-
-- **App Group ID:** `group.com.linguabridge.shared`
-- **Entitlements:** `LinguaBridge.entitlements`, `LinguaBridgeKeyboard.entitlements`
-
-### Keyboard Extension Configuration
-
-- `RequestsOpenAccess` = **true** (required for clipboard access)
-- Embedded in the main app via "Embed Foundation Extensions" build phase
+| Tier | Engine | Features |
+|------|--------|----------|
+| **Free** | Apple `Translation` framework | On-device, offline, straight translation |
+| **AI Premium** | Backend proxy (`api.yourdomain.com`) | Tone, relationship context, 500K tokens/mo |
+| **BYOK** | Direct OpenAI / Anthropic / DeepSeek | User's API key in Keychain, full AI features |
 
 ## Getting Started
 
 1. Open `LinguaBridge.xcodeproj` in Xcode.
-2. Select your **Development Team** for both targets (Signing & Capabilities).
-3. Register the App Group `group.com.linguabridge.shared` in [Apple Developer Portal](https://developer.apple.com/account/resources/identifiers/list/applicationGroup) and enable it on both targets.
-4. Build and run the **LinguaBridge** scheme on a device or simulator.
-5. Enable the keyboard: **Settings → General → Keyboard → Keyboards → Add New Keyboard → LinguaBridge**, then enable **Allow Full Access**.
+2. Set your **Development Team** on both targets.
+3. Register capabilities in Apple Developer Portal:
+   - App Group: `group.com.linguabridge.shared`
+   - Keychain Access Group: `com.linguabridge.ios.shared`
+4. Select the **LinguaBridge** scheme → Edit Scheme → Options → StoreKit Configuration → `Products.storekit`.
+5. Build and run on a **physical device** (keyboard extensions work best on device).
+6. Enable keyboard: **Settings → General → Keyboard → Keyboards → LinguaBridge → Allow Full Access**.
 
-## Implementation Roadmap
+## Implementation Status
 
 - [x] **Step 1:** Project & target setup, App Group
-- [ ] **Step 2:** SettingsManager, KeychainHelper
-- [ ] **Step 3:** TranslationManager (Free, AI Premium, BYOK engines)
-- [ ] **Step 4:** Keyboard UI (clipboard, QWERTY, translate & insert)
-- [ ] **Step 5:** Main app UI, StoreKit 2, onboarding
+- [x] **Step 2:** `SettingsManager`, `KeychainHelper`, shared models
+- [x] **Step 3:** `TranslationManager` with Free / AI Premium / BYOK engines
+- [x] **Step 4:** Keyboard UI (clipboard, QWERTY, tone/relationship, translate & insert)
+- [x] **Step 5:** Settings, StoreKit 2 subscription, onboarding flow
+
+## Backend (AI Premium)
+
+The `AIPaidTranslationEngine` expects a POST to `https://api.yourdomain.com/translate`:
+
+```json
+// Request
+{
+  "text": "Hello",
+  "sourceLanguage": "en",
+  "targetLanguage": "es",
+  "tone": "casual",
+  "relationship": "friend"
+}
+
+// Response
+{
+  "translatedText": "Hola",
+  "tokensUsed": 12
+}
+```
+
+Replace the `baseURL` in `AIPaidTranslationEngine.swift` with your server endpoint.
 
 ## License
 

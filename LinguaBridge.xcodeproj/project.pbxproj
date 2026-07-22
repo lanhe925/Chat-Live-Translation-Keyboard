@@ -14,6 +14,29 @@
 		A1B100050000000000000005 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200050000000000000005 /* KeyboardViewController.swift */; };
 		A1B100060000000000000006 /* AppGroupConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200040000000000000004 /* AppGroupConstants.swift */; };
 		A1B100070000000000000007 /* LinguaBridgeKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1B200070000000000000007 /* LinguaBridgeKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A1B100080000000000000008 /* TranslationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2000C000000000000000C /* TranslationModels.swift */; };
+		A1B100090000000000000009 /* SettingsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2000D000000000000000D /* SettingsManager.swift */; };
+		A1B1000A000000000000000A /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2000E000000000000000E /* KeychainHelper.swift */; };
+		A1B1000B000000000000000B /* TranslationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2000F000000000000000F /* TranslationService.swift */; };
+		A1B1000C000000000000000C /* TranslationPromptBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200100000000000000010 /* TranslationPromptBuilder.swift */; };
+		A1B1000D000000000000000D /* NativeTranslationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200110000000000000011 /* NativeTranslationEngine.swift */; };
+		A1B1000E000000000000000E /* BYOKTranslationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200120000000000000012 /* BYOKTranslationEngine.swift */; };
+		A1B1000F000000000000000F /* AIPaidTranslationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200130000000000000013 /* AIPaidTranslationEngine.swift */; };
+		A1B100100000000000000010 /* TranslationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200140000000000000014 /* TranslationManager.swift */; };
+		A1B100110000000000000011 /* TranslationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2000C000000000000000C /* TranslationModels.swift */; };
+		A1B100120000000000000012 /* SettingsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2000D000000000000000D /* SettingsManager.swift */; };
+		A1B100130000000000000013 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2000E000000000000000E /* KeychainHelper.swift */; };
+		A1B100140000000000000014 /* TranslationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2000F000000000000000F /* TranslationService.swift */; };
+		A1B100150000000000000015 /* TranslationPromptBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200100000000000000010 /* TranslationPromptBuilder.swift */; };
+		A1B100160000000000000016 /* NativeTranslationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200110000000000000011 /* NativeTranslationEngine.swift */; };
+		A1B100170000000000000017 /* BYOKTranslationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200120000000000000012 /* BYOKTranslationEngine.swift */; };
+		A1B100180000000000000018 /* AIPaidTranslationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200130000000000000013 /* AIPaidTranslationEngine.swift */; };
+		A1B100190000000000000019 /* TranslationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200140000000000000014 /* TranslationManager.swift */; };
+		A1B1001A000000000000001A /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200150000000000000015 /* SubscriptionManager.swift */; };
+		A1B1001B000000000000001B /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200160000000000000016 /* OnboardingView.swift */; };
+		A1B1001C000000000000001C /* SubscriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200170000000000000017 /* SubscriptionView.swift */; };
+		A1B1001D000000000000001D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200180000000000000018 /* SettingsView.swift */; };
+		A1B1001E000000000000001E /* Products.storekit in Resources */ = {isa = PBXBuildFile; fileRef = A1B200190000000000000019 /* Products.storekit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,6 +75,20 @@
 		A1B200090000000000000009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A1B2000A00000000000000A /* LinguaBridge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LinguaBridge.entitlements; sourceTree = "<group>"; };
 		A1B2000B00000000000000B /* LinguaBridgeKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LinguaBridgeKeyboard.entitlements; sourceTree = "<group>"; };
+		A1B2000C000000000000000C /* TranslationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationModels.swift; sourceTree = "<group>"; };
+		A1B2000D000000000000000D /* SettingsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsManager.swift; sourceTree = "<group>"; };
+		A1B2000E000000000000000E /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		A1B2000F000000000000000F /* TranslationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationService.swift; sourceTree = "<group>"; };
+		A1B200100000000000000010 /* TranslationPromptBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationPromptBuilder.swift; sourceTree = "<group>"; };
+		A1B200110000000000000011 /* NativeTranslationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeTranslationEngine.swift; sourceTree = "<group>"; };
+		A1B200120000000000000012 /* BYOKTranslationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BYOKTranslationEngine.swift; sourceTree = "<group>"; };
+		A1B200130000000000000013 /* AIPaidTranslationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIPaidTranslationEngine.swift; sourceTree = "<group>"; };
+		A1B200140000000000000014 /* TranslationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationManager.swift; sourceTree = "<group>"; };
+		A1B200150000000000000015 /* SubscriptionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionManager.swift; sourceTree = "<group>"; };
+		A1B200160000000000000016 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		A1B200170000000000000017 /* SubscriptionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionView.swift; sourceTree = "<group>"; };
+		A1B200180000000000000018 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A1B200190000000000000019 /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Products.storekit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -87,11 +124,32 @@
 			children = (
 				A1B200010000000000000001 /* LinguaBridgeApp.swift */,
 				A1B200020000000000000002 /* ContentView.swift */,
+				A1B600060000000000000006 /* Services */,
+				A1B600070000000000000007 /* Views */,
 				A1B200030000000000000003 /* Assets.xcassets */,
+				A1B200190000000000000019 /* Products.storekit */,
 				A1B200090000000000000009 /* Info.plist */,
 				A1B2000A00000000000000A /* LinguaBridge.entitlements */,
 			);
 			path = LinguaBridge;
+			sourceTree = "<group>";
+		};
+		A1B600060000000000000006 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A1B200150000000000000015 /* SubscriptionManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A1B600070000000000000007 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A1B200160000000000000016 /* OnboardingView.swift */,
+				A1B200170000000000000017 /* SubscriptionView.swift */,
+				A1B200180000000000000018 /* SettingsView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		A1B600030000000000000003 /* LinguaBridgeKeyboard */ = {
@@ -108,6 +166,15 @@
 			isa = PBXGroup;
 			children = (
 				A1B200040000000000000004 /* AppGroupConstants.swift */,
+				A1B2000C000000000000000C /* TranslationModels.swift */,
+				A1B2000D000000000000000D /* SettingsManager.swift */,
+				A1B2000E000000000000000E /* KeychainHelper.swift */,
+				A1B2000F000000000000000F /* TranslationService.swift */,
+				A1B200100000000000000010 /* TranslationPromptBuilder.swift */,
+				A1B200110000000000000011 /* NativeTranslationEngine.swift */,
+				A1B200120000000000000012 /* BYOKTranslationEngine.swift */,
+				A1B200130000000000000013 /* AIPaidTranslationEngine.swift */,
+				A1B200140000000000000014 /* TranslationManager.swift */,
 			);
 			path = LinguaBridgeShared;
 			sourceTree = "<group>";
@@ -202,6 +269,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1B100030000000000000003 /* Assets.xcassets in Resources */,
+				A1B1001E000000000000001E /* Products.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -215,6 +283,19 @@
 				A1B100010000000000000001 /* LinguaBridgeApp.swift in Sources */,
 				A1B100020000000000000002 /* ContentView.swift in Sources */,
 				A1B100040000000000000004 /* AppGroupConstants.swift in Sources */,
+				A1B100080000000000000008 /* TranslationModels.swift in Sources */,
+				A1B100090000000000000009 /* SettingsManager.swift in Sources */,
+				A1B1000A000000000000000A /* KeychainHelper.swift in Sources */,
+				A1B1000B000000000000000B /* TranslationService.swift in Sources */,
+				A1B1000C000000000000000C /* TranslationPromptBuilder.swift in Sources */,
+				A1B1000D000000000000000D /* NativeTranslationEngine.swift in Sources */,
+				A1B1000E000000000000000E /* BYOKTranslationEngine.swift in Sources */,
+				A1B1000F000000000000000F /* AIPaidTranslationEngine.swift in Sources */,
+				A1B100100000000000000010 /* TranslationManager.swift in Sources */,
+				A1B1001A000000000000001A /* SubscriptionManager.swift in Sources */,
+				A1B1001B000000000000001B /* OnboardingView.swift in Sources */,
+				A1B1001C000000000000001C /* SubscriptionView.swift in Sources */,
+				A1B1001D000000000000001D /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -224,6 +305,15 @@
 			files = (
 				A1B100050000000000000005 /* KeyboardViewController.swift in Sources */,
 				A1B100060000000000000006 /* AppGroupConstants.swift in Sources */,
+				A1B100110000000000000011 /* TranslationModels.swift in Sources */,
+				A1B100120000000000000012 /* SettingsManager.swift in Sources */,
+				A1B100130000000000000013 /* KeychainHelper.swift in Sources */,
+				A1B100140000000000000014 /* TranslationService.swift in Sources */,
+				A1B100150000000000000015 /* TranslationPromptBuilder.swift in Sources */,
+				A1B100160000000000000016 /* NativeTranslationEngine.swift in Sources */,
+				A1B100170000000000000017 /* BYOKTranslationEngine.swift in Sources */,
+				A1B100180000000000000018 /* AIPaidTranslationEngine.swift in Sources */,
+				A1B100190000000000000019 /* TranslationManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

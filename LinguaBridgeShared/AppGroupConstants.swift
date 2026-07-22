@@ -18,5 +18,10 @@ enum AppGroupConstants {
         static let translationTier = "translationTier"
         static let defaultTone = "defaultTone"
         static let defaultRelationship = "defaultRelationship"
+        static let byokProvider = "byokProvider"
+        static let isPremiumSubscribed = "isPremiumSubscribed"
+        static let subscriptionAuthToken = "subscriptionAuthToken"
+        static let monthlyTokensUsed = "monthlyTokensUsed"
+        static let hasCompletedOnboarding = "hasCompletedOnboarding"
     }
 }

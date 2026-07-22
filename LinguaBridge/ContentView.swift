@@ -1,27 +1,104 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var showOnboarding = !SettingsManager.shared.hasCompletedOnboarding
+
     var body: some View {
+        Group {
+            if showOnboarding {
+                OnboardingView(isComplete: $showOnboarding)
+            } else {
+                mainTabs
+            }
+        }
+    }
+
+    private var mainTabs: some View {
+        TabView {
+            homeTab
+                .tabItem {
+                    Label("Home", systemImage: "house")
+                }
+
+            NavigationStack {
+                SettingsView()
+            }
+            .tabItem {
+                Label("Settings", systemImage: "gearshape")
+            }
+        }
+    }
+
+    private var homeTab: some View {
         NavigationStack {
-            VStack(spacing: 16) {
-                Image(systemName: "globe")
-                    .font(.system(size: 64))
-                    .foregroundStyle(.blue)
+            ScrollView {
+                VStack(spacing: 24) {
+                    Image(systemName: "globe")
+                        .font(.system(size: 64))
+                        .foregroundStyle(.blue)
 
-                Text("LinguaBridge")
-                    .font(.largeTitle.bold())
+                    Text("LinguaBridge")
+                        .font(.largeTitle.bold())
 
-                Text("Custom Keyboard Translator")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    Text("Switch to the LinguaBridge keyboard in any chat app to translate messages on the fly.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal)
 
-                Text("Settings and onboarding will be implemented in Step 5.")
-                    .font(.footnote)
-                    .foregroundStyle(.tertiary)
-                    .multilineTextAlignment(.center)
+                    tierCard
+
+                    VStack(alignment: .leading, spacing: 12) {
+                        quickStep(number: "1", text: "Copy an incoming message in your chat app")
+                        quickStep(number: "2", text: "Open LinguaBridge keyboard → Translate Copied Text")
+                        quickStep(number: "3", text: "Type your reply → Translate & Insert")
+                    }
+                    .padding()
+                    .background(Color(.secondarySystemBackground))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
                     .padding(.horizontal)
+
+                    Button("Replay Onboarding") {
+                        showOnboarding = true
+                    }
+                    .font(.footnote)
+                }
+                .padding(.vertical, 32)
             }
             .navigationTitle("LinguaBridge")
+        }
+    }
+
+    private var tierCard: some View {
+        let settings = SettingsManager.shared
+        let tier = settings.effectiveTier
+        return VStack(spacing: 8) {
+            Text("Active Tier")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Text(tier.displayName)
+                .font(.title3.bold())
+            Text("\(LanguageOption.named(settings.nativeLanguageCode)) → \(LanguageOption.named(settings.targetLanguageCode))")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding()
+        .background(Color(.tertiarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal)
+    }
+
+    private func quickStep(number: String, text: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text(number)
+                .font(.caption.bold())
+                .frame(width: 24, height: 24)
+                .background(Color.blue)
+                .foregroundStyle(.white)
+                .clipShape(Circle())
+            Text(text)
+                .font(.subheadline)
         }
     }
 }
