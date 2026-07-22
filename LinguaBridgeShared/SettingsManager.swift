@@ -6,8 +6,8 @@ final class SettingsManager {
 
     private let defaults: UserDefaults?
 
-    private init() {
-        defaults = AppGroupConstants.sharedDefaults
+    init(defaults: UserDefaults? = AppGroupConstants.sharedDefaults) {
+        self.defaults = defaults
     }
 
     // MARK: - Languages
@@ -96,7 +96,28 @@ final class SettingsManager {
         set { defaults?.set(newValue, forKey: AppGroupConstants.Keys.hasCompletedOnboarding) }
     }
 
-    /// Resolves the effective tier, downgrading premium if subscription is inactive.
+    var backendURL: String {
+        get {
+            defaults?.string(forKey: AppGroupConstants.Keys.backendURL)
+                ?? AppGroupConstants.defaultBackendURL
+        }
+        set { defaults?.set(newValue, forKey: AppGroupConstants.Keys.backendURL) }
+    }
+
+    var languagesAreSame: Bool {
+        nativeLanguageCode == targetLanguageCode
+    }
+
+    func swapLanguages() {
+        let native = nativeLanguageCode
+        nativeLanguageCode = targetLanguageCode
+        targetLanguageCode = native
+    }
+
+    /// Resets the monthly token counter (call on billing cycle renewal).
+    func resetMonthlyTokenUsage() {
+        monthlyTokensUsed = 0
+    }
     var effectiveTier: TranslationTier {
         switch translationTier {
         case .aiPremium:

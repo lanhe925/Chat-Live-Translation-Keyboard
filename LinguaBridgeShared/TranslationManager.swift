@@ -4,11 +4,27 @@ import Foundation
 final class TranslationManager {
     static let shared = TranslationManager()
 
-    private let settings = SettingsManager.shared
-    private let byokEngine = BYOKTranslationEngine()
-    private let aiPaidEngine = AIPaidTranslationEngine()
+    private let settings: SettingsManager
+    private let byokEngine: TranslationService
+    private let aiPaidEngine: TranslationService
+    private let nativeEngineProvider: () -> TranslationService?
 
-    private init() {}
+    init(
+        settings: SettingsManager = .shared,
+        byokEngine: TranslationService = BYOKTranslationEngine(),
+        aiPaidEngine: TranslationService = AIPaidTranslationEngine(),
+        nativeEngineProvider: @escaping () -> TranslationService? = {
+            if #available(iOS 17.4, *) {
+                return NativeTranslationEngine()
+            }
+            return nil
+        }
+    ) {
+        self.settings = settings
+        self.byokEngine = byokEngine
+        self.aiPaidEngine = aiPaidEngine
+        self.nativeEngineProvider = nativeEngineProvider
+    }
 
     func translate(
         text: String,
@@ -17,6 +33,10 @@ final class TranslationManager {
         tone: TranslationTone? = nil,
         relationship: TranslationRelationship? = nil
     ) async throws -> String {
+        guard sourceLanguageCode != targetLanguageCode else {
+            throw TranslationError.networkError("Source and target languages must differ.")
+        }
+
         let request = TranslationRequest(
             text: text,
             sourceLanguageCode: sourceLanguageCode,
@@ -25,11 +45,15 @@ final class TranslationManager {
             relationship: relationship ?? settings.defaultRelationship
         )
 
-        let engine = try engine(for: settings.effectiveTier)
+        let engine = try TranslationEngineFactory.makeEngine(
+            for: settings.effectiveTier,
+            byokEngine: byokEngine,
+            aiPaidEngine: aiPaidEngine,
+            nativeEngineProvider: nativeEngineProvider
+        )
         return try await engine.translate(request)
     }
 
-  /// Translates incoming clipboard text into the user's native language.
     func translateIncoming(_ text: String) async throws -> String {
         try await translate(
             text: text,
@@ -38,7 +62,6 @@ final class TranslationManager {
         )
     }
 
-  /// Translates outgoing typed text into the target foreign language.
     func translateOutgoing(
         _ text: String,
         tone: TranslationTone? = nil,
@@ -51,19 +74,5 @@ final class TranslationManager {
             tone: tone,
             relationship: relationship
         )
-    }
-
-    private func engine(for tier: TranslationTier) throws -> TranslationService {
-        switch tier {
-        case .free:
-            if #available(iOS 17.4, *) {
-                return NativeTranslationEngine()
-            }
-            throw TranslationError.unsupportedTier
-        case .aiPremium:
-            return aiPaidEngine
-        case .byok:
-            return byokEngine
-        }
     }
 }

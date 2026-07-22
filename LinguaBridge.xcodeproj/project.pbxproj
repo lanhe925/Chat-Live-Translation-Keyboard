@@ -37,6 +37,15 @@
 		A1B1001C000000000000001C /* SubscriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200170000000000000017 /* SubscriptionView.swift */; };
 		A1B1001D000000000000001D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200180000000000000018 /* SettingsView.swift */; };
 		A1B1001E000000000000001E /* Products.storekit in Resources */ = {isa = PBXBuildFile; fileRef = A1B200190000000000000019 /* Products.storekit */; };
+		A1B1001F000000000000001F /* TranslationEngineFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2001A000000000000001A /* TranslationEngineFactory.swift */; };
+		A1B100200000000000000020 /* TranslationEngineFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2001A000000000000001A /* TranslationEngineFactory.swift */; };
+		A1B100210000000000000021 /* KeyboardHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2001B000000000000001B /* KeyboardHaptics.swift */; };
+		A1B100220000000000000022 /* TranslationPromptBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2001D000000000000001D /* TranslationPromptBuilderTests.swift */; };
+		A1B100230000000000000023 /* SettingsManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2001E000000000000001E /* SettingsManagerTests.swift */; };
+		A1B100240000000000000024 /* TranslationEngineFactoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2001F000000000000001F /* TranslationEngineFactoryTests.swift */; };
+		A1B100250000000000000025 /* TranslationManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200200000000000000020 /* TranslationManagerTests.swift */; };
+		A1B100260000000000000026 /* TranslationModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200210000000000000021 /* TranslationModelsTests.swift */; };
+		A1B100270000000000000027 /* MockTranslationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B200220000000000000022 /* MockTranslationEngine.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -46,6 +55,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = A1B400030000000000000003;
 			remoteInfo = LinguaBridgeKeyboard;
+		};
+		A1B300030000000000000003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1B400040000000000000004;
+			remoteInfo = LinguaBridgeTests;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -89,6 +105,15 @@
 		A1B200170000000000000017 /* SubscriptionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionView.swift; sourceTree = "<group>"; };
 		A1B200180000000000000018 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		A1B200190000000000000019 /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Products.storekit; sourceTree = "<group>"; };
+		A1B2001A000000000000001A /* TranslationEngineFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationEngineFactory.swift; sourceTree = "<group>"; };
+		A1B2001B000000000000001B /* KeyboardHaptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardHaptics.swift; sourceTree = "<group>"; };
+		A1B2001C000000000000001C /* LinguaBridgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LinguaBridgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2001D000000000000001D /* TranslationPromptBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationPromptBuilderTests.swift; sourceTree = "<group>"; };
+		A1B2001E000000000000001E /* SettingsManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsManagerTests.swift; sourceTree = "<group>"; };
+		A1B2001F000000000000001F /* TranslationEngineFactoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationEngineFactoryTests.swift; sourceTree = "<group>"; };
+		A1B200200000000000000020 /* TranslationManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationManagerTests.swift; sourceTree = "<group>"; };
+		A1B200210000000000000021 /* TranslationModelsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationModelsTests.swift; sourceTree = "<group>"; };
+		A1B200220000000000000022 /* MockTranslationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockTranslationEngine.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -106,6 +131,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1B400050000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -115,6 +147,7 @@
 				A1B600020000000000000002 /* LinguaBridge */,
 				A1B600030000000000000003 /* LinguaBridgeKeyboard */,
 				A1B600040000000000000004 /* LinguaBridgeShared */,
+				A1B600080000000000000008 /* LinguaBridgeTests */,
 				A1B600050000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -156,6 +189,7 @@
 			isa = PBXGroup;
 			children = (
 				A1B200050000000000000005 /* KeyboardViewController.swift */,
+				A1B2001B000000000000001B /* KeyboardHaptics.swift */,
 				A1B200060000000000000006 /* Info.plist */,
 				A1B2000B00000000000000B /* LinguaBridgeKeyboard.entitlements */,
 			);
@@ -175,8 +209,30 @@
 				A1B200120000000000000012 /* BYOKTranslationEngine.swift */,
 				A1B200130000000000000013 /* AIPaidTranslationEngine.swift */,
 				A1B200140000000000000014 /* TranslationManager.swift */,
+				A1B2001A000000000000001A /* TranslationEngineFactory.swift */,
 			);
 			path = LinguaBridgeShared;
+			sourceTree = "<group>";
+		};
+		A1B600080000000000000008 /* LinguaBridgeTests */ = {
+			isa = PBXGroup;
+			children = (
+				A1B600090000000000000009 /* Mocks */,
+				A1B2001D000000000000001D /* TranslationPromptBuilderTests.swift */,
+				A1B2001E000000000000001E /* SettingsManagerTests.swift */,
+				A1B2001F000000000000001F /* TranslationEngineFactoryTests.swift */,
+				A1B200200000000000000020 /* TranslationManagerTests.swift */,
+				A1B200210000000000000021 /* TranslationModelsTests.swift */,
+			);
+			path = LinguaBridgeTests;
+			sourceTree = "<group>";
+		};
+		A1B600090000000000000009 /* Mocks */ = {
+			isa = PBXGroup;
+			children = (
+				A1B200220000000000000022 /* MockTranslationEngine.swift */,
+			);
+			path = Mocks;
 			sourceTree = "<group>";
 		};
 		A1B600050000000000000005 /* Products */ = {
@@ -184,6 +240,7 @@
 			children = (
 				A1B200080000000000000008 /* LinguaBridge.app */,
 				A1B200070000000000000007 /* LinguaBridgeKeyboard.appex */,
+				A1B2001C000000000000001C /* LinguaBridgeTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -226,6 +283,23 @@
 			productReference = A1B200070000000000000007 /* LinguaBridgeKeyboard.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		A1B400040000000000000004 /* LinguaBridgeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B700050000000000000005 /* Build configuration list for PBXNativeTarget "LinguaBridgeTests" */;
+			buildPhases = (
+				A1B500050000000000000005 /* Sources */,
+				A1B400050000000000000005 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1B300040000000000000004 /* PBXTargetDependency */,
+			);
+			name = LinguaBridgeTests;
+			productName = LinguaBridgeTests;
+			productReference = A1B2001C000000000000001C /* LinguaBridgeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -259,6 +333,7 @@
 			targets = (
 				A1B400020000000000000002 /* LinguaBridge */,
 				A1B400030000000000000003 /* LinguaBridgeKeyboard */,
+				A1B400040000000000000004 /* LinguaBridgeTests */,
 			);
 		};
 /* End PBXProject section */
@@ -296,6 +371,7 @@
 				A1B1001B000000000000001B /* OnboardingView.swift in Sources */,
 				A1B1001C000000000000001C /* SubscriptionView.swift in Sources */,
 				A1B1001D000000000000001D /* SettingsView.swift in Sources */,
+				A1B1001F000000000000001F /* TranslationEngineFactory.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -304,6 +380,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1B100050000000000000005 /* KeyboardViewController.swift in Sources */,
+				A1B100210000000000000021 /* KeyboardHaptics.swift in Sources */,
 				A1B100060000000000000006 /* AppGroupConstants.swift in Sources */,
 				A1B100110000000000000011 /* TranslationModels.swift in Sources */,
 				A1B100120000000000000012 /* SettingsManager.swift in Sources */,
@@ -314,6 +391,20 @@
 				A1B100170000000000000017 /* BYOKTranslationEngine.swift in Sources */,
 				A1B100180000000000000018 /* AIPaidTranslationEngine.swift in Sources */,
 				A1B100190000000000000019 /* TranslationManager.swift in Sources */,
+				A1B100200000000000000020 /* TranslationEngineFactory.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B500050000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B100220000000000000022 /* TranslationPromptBuilderTests.swift in Sources */,
+				A1B100230000000000000023 /* SettingsManagerTests.swift in Sources */,
+				A1B100240000000000000024 /* TranslationEngineFactoryTests.swift in Sources */,
+				A1B100250000000000000025 /* TranslationManagerTests.swift in Sources */,
+				A1B100260000000000000026 /* TranslationModelsTests.swift in Sources */,
+				A1B100270000000000000027 /* MockTranslationEngine.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -324,6 +415,11 @@
 			isa = PBXTargetDependency;
 			target = A1B400030000000000000003 /* LinguaBridgeKeyboard */;
 			targetProxy = A1B300010000000000000001 /* PBXContainerItemProxy */;
+		};
+		A1B300040000000000000004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1B400020000000000000002 /* LinguaBridge */;
+			targetProxy = A1B300030000000000000003 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -555,6 +651,52 @@
 			};
 			name = Release;
 		};
+		A1B800070000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.linguabridge.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LinguaBridge.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LinguaBridge";
+			};
+			name = Debug;
+		};
+		A1B800080000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.linguabridge.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LinguaBridge.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LinguaBridge";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -581,6 +723,15 @@
 			buildConfigurations = (
 				A1B800050000000000000005 /* Debug */,
 				A1B800060000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B700050000000000000005 /* Build configuration list for PBXNativeTarget "LinguaBridgeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B800070000000000000007 /* Debug */,
+				A1B800080000000000000008 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

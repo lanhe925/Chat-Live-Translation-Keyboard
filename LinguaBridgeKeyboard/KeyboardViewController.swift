@@ -1,6 +1,6 @@
 import UIKit
 
-/// Lightweight custom keyboard — kept UIKit-only to stay under the 40 MB RAM limit.
+/// Lightweight custom keyboard — UIKit-only to stay under the 40 MB RAM limit.
 final class KeyboardViewController: UIInputViewController {
 
     // MARK: - State
@@ -9,12 +9,18 @@ final class KeyboardViewController: UIInputViewController {
     private var draftText = ""
     private var selectedTone: TranslationTone = .casual
     private var selectedRelationship: TranslationRelationship = .friend
+    private var isShiftEnabled = false
     private var isTranslating = false
+    private var letterKeyButtons: [UIButton] = []
 
     // MARK: - UI
 
     private let scrollView = UIScrollView()
     private let contentStack = UIStackView()
+
+    private let languageBar = UIStackView()
+    private let languageLabel = UILabel()
+    private let swapLanguagesButton = UIButton(type: .system)
 
     private let incomingBubble = UILabel()
     private let translateClipboardButton = UIButton(type: .system)
@@ -24,7 +30,9 @@ final class KeyboardViewController: UIInputViewController {
     private let draftLabel = UILabel()
     private let translateInsertButton = UIButton(type: .system)
     private let statusLabel = UILabel()
+    private let activityIndicator = UIActivityIndicatorView(style: .medium)
     private let keyRowsStack = UIStackView()
+    private let shiftButton = UIButton(type: .system)
 
     private let qwertyRows: [[String]] = [
         ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
@@ -39,7 +47,12 @@ final class KeyboardViewController: UIInputViewController {
         selectedTone = settings.defaultTone
         selectedRelationship = settings.defaultRelationship
         configureUI()
-        refreshContextBar()
+        refreshFromSettings()
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        refreshFromSettings()
     }
 
     // MARK: - UI Setup
@@ -69,11 +82,31 @@ final class KeyboardViewController: UIInputViewController {
             contentStack.widthAnchor.constraint(equalTo: scrollView.widthAnchor, constant: -12)
         ])
 
+        configureLanguageBar()
         configureIncomingSection()
         configureContextBar()
         configureDraftSection()
         configureKeyRows()
         configureBottomBar()
+    }
+
+    private func configureLanguageBar() {
+        languageBar.axis = .horizontal
+        languageBar.spacing = 8
+        languageBar.alignment = .center
+
+        languageLabel.font = .systemFont(ofSize: 12, weight: .semibold)
+        languageLabel.textColor = .secondaryLabel
+        languageLabel.textAlignment = .center
+
+        swapLanguagesButton.setImage(UIImage(systemName: "arrow.left.arrow.right"), for: .normal)
+        swapLanguagesButton.tintColor = .systemBlue
+        swapLanguagesButton.addTarget(self, action: #selector(swapLanguagesTapped), for: .touchUpInside)
+        swapLanguagesButton.accessibilityLabel = "Swap languages"
+
+        languageBar.addArrangedSubview(languageLabel)
+        languageBar.addArrangedSubview(swapLanguagesButton)
+        contentStack.addArrangedSubview(languageBar)
     }
 
     private func configureIncomingSection() {
@@ -87,13 +120,13 @@ final class KeyboardViewController: UIInputViewController {
 
         incomingBubble.font = .systemFont(ofSize: 13)
         incomingBubble.textColor = .label
-        incomingBubble.numberOfLines = 3
+        incomingBubble.numberOfLines = 4
         incomingBubble.text = "Incoming translation appears here"
         incomingBubble.backgroundColor = .systemBackground
         incomingBubble.layer.cornerRadius = 10
         incomingBubble.clipsToBounds = true
         incomingBubble.textAlignment = .left
-        incomingBubble.lineBreakMode = .byTruncatingTail
+        incomingBubble.lineBreakMode = .byWordWrapping
 
         let padding = UIView()
         incomingBubble.translatesAutoresizingMaskIntoConstraints = false
@@ -129,7 +162,7 @@ final class KeyboardViewController: UIInputViewController {
     private func configureDraftSection() {
         draftLabel.font = .systemFont(ofSize: 14)
         draftLabel.textColor = .label
-        draftLabel.numberOfLines = 2
+        draftLabel.numberOfLines = 3
         draftLabel.text = "Type your message below…"
         draftLabel.backgroundColor = .systemBackground
         draftLabel.layer.cornerRadius = 8
@@ -153,33 +186,55 @@ final class KeyboardViewController: UIInputViewController {
         keyRowsStack.axis = .vertical
         keyRowsStack.spacing = 4
 
-        for row in qwertyRows {
+        for (index, row) in qwertyRows.enumerated() {
             let rowStack = UIStackView()
             rowStack.axis = .horizontal
             rowStack.spacing = 3
             rowStack.distribution = .fillEqually
 
+            if index == 2 {
+                shiftButton.setTitle("⇧", for: .normal)
+                styleKey(shiftButton)
+                shiftButton.widthAnchor.constraint(equalToConstant: 42).isActive = true
+                shiftButton.addTarget(self, action: #selector(shiftTapped), for: .touchUpInside)
+                rowStack.addArrangedSubview(shiftButton)
+            }
+
             for key in row {
                 let button = makeKeyButton(title: key)
+                letterKeyButtons.append(button)
                 rowStack.addArrangedSubview(button)
             }
+
+            if index == 2 {
+                let backspace = makeKeyButton(title: "⌫")
+                backspace.widthAnchor.constraint(equalToConstant: 42).isActive = true
+                backspace.addTarget(self, action: #selector(backspaceTapped), for: .touchUpInside)
+                rowStack.addArrangedSubview(backspace)
+            }
+
             keyRowsStack.addArrangedSubview(rowStack)
         }
 
-        let spaceRow = UIStackView()
-        spaceRow.axis = .horizontal
-        spaceRow.spacing = 3
+        let bottomRow = UIStackView()
+        bottomRow.axis = .horizontal
+        bottomRow.spacing = 3
+
+        let globe = makeKeyButton(title: "🌐")
+        globe.widthAnchor.constraint(equalToConstant: 42).isActive = true
+        globe.addTarget(self, action: #selector(globeTapped), for: .touchUpInside)
 
         let spaceButton = makeKeyButton(title: "space")
         spaceButton.addTarget(self, action: #selector(spaceTapped), for: .touchUpInside)
-        let backspace = makeKeyButton(title: "⌫")
-        backspace.addTarget(self, action: #selector(backspaceTapped), for: .touchUpInside)
-        backspace.widthAnchor.constraint(equalToConstant: 52).isActive = true
 
-        spaceRow.addArrangedSubview(spaceButton)
-        spaceRow.addArrangedSubview(backspace)
+        let returnButton = makeKeyButton(title: "return")
+        returnButton.widthAnchor.constraint(equalToConstant: 58).isActive = true
+        returnButton.addTarget(self, action: #selector(returnTapped), for: .touchUpInside)
 
-        keyRowsStack.addArrangedSubview(spaceRow)
+        bottomRow.addArrangedSubview(globe)
+        bottomRow.addArrangedSubview(spaceButton)
+        bottomRow.addArrangedSubview(returnButton)
+        keyRowsStack.addArrangedSubview(bottomRow)
         contentStack.addArrangedSubview(keyRowsStack)
     }
 
@@ -197,23 +252,34 @@ final class KeyboardViewController: UIInputViewController {
         statusLabel.textAlignment = .center
         statusLabel.numberOfLines = 2
 
+        activityIndicator.hidesWhenStopped = true
+
+        let statusRow = UIStackView(arrangedSubviews: [activityIndicator, statusLabel])
+        statusRow.axis = .horizontal
+        statusRow.spacing = 6
+        statusRow.alignment = .center
+
         contentStack.addArrangedSubview(translateInsertButton)
-        contentStack.addArrangedSubview(statusLabel)
+        contentStack.addArrangedSubview(statusRow)
     }
 
-  // MARK: - Helpers
+    // MARK: - Helpers
 
     private func makeKeyButton(title: String) -> UIButton {
         let button = UIButton(type: .system)
         button.setTitle(title, for: .normal)
+        styleKey(button)
+        if qwertyRows.flatMap({ $0 }).contains(title) {
+            button.addTarget(self, action: #selector(keyTapped(_:)), for: .touchUpInside)
+        }
+        return button
+    }
+
+    private func styleKey(_ button: UIButton) {
         button.titleLabel?.font = .systemFont(ofSize: 15, weight: .medium)
         button.backgroundColor = .systemBackground
         button.layer.cornerRadius = 5
         button.heightAnchor.constraint(equalToConstant: 36).isActive = true
-        if title != "space" && title != "⌫" {
-            button.addTarget(self, action: #selector(keyTapped(_:)), for: .touchUpInside)
-        }
-        return button
     }
 
     private func styleMenuButton(_ button: UIButton, title: String) {
@@ -224,23 +290,51 @@ final class KeyboardViewController: UIInputViewController {
         button.contentEdgeInsets = UIEdgeInsets(top: 6, left: 8, bottom: 6, right: 8)
     }
 
+    private func refreshFromSettings() {
+        selectedTone = settings.defaultTone
+        selectedRelationship = settings.defaultRelationship
+        let native = LanguageOption.named(settings.nativeLanguageCode)
+        let target = LanguageOption.named(settings.targetLanguageCode)
+        languageLabel.text = "\(native) → \(target)"
+        refreshContextBar()
+    }
+
     private func refreshContextBar() {
         let tier = settings.effectiveTier
-        let showContext = tier.supportsToneAndRelationship
-        contextBar.isHidden = !showContext
+        contextBar.isHidden = !tier.supportsToneAndRelationship
         toneButton.setTitle("Tone: \(selectedTone.displayName)", for: .normal)
         relationshipButton.setTitle("Rel: \(selectedRelationship.displayName)", for: .normal)
-        statusLabel.text = "Tier: \(tier.displayName)"
+
+        if settings.languagesAreSame {
+            statusLabel.text = "⚠️ Native and target languages are the same"
+        } else {
+            statusLabel.text = "Tier: \(tier.displayName)"
+        }
+
+        updateShiftAppearance()
+    }
+
+    private func updateShiftAppearance() {
+        shiftButton.backgroundColor = isShiftEnabled ? .systemBlue : .systemBackground
+        shiftButton.setTitleColor(isShiftEnabled ? .white : .label, for: .normal)
+
+        for button in letterKeyButtons {
+            guard let title = button.title(for: .normal) else { continue }
+            let display = isShiftEnabled ? title.uppercased() : title.lowercased()
+            button.setTitle(display, for: .normal)
+        }
     }
 
     private func updateDraftDisplay() {
         draftLabel.text = draftText.isEmpty ? "Type your message below…" : draftText
+        draftLabel.textColor = draftText.isEmpty ? .tertiaryLabel : .label
     }
 
     private func setLoading(_ loading: Bool, message: String? = nil) {
         isTranslating = loading
         translateClipboardButton.isEnabled = !loading
         translateInsertButton.isEnabled = !loading
+        loading ? activityIndicator.startAnimating() : activityIndicator.stopAnimating()
         if let message {
             statusLabel.text = message
         } else {
@@ -252,19 +346,44 @@ final class KeyboardViewController: UIInputViewController {
 
     @objc private func keyTapped(_ sender: UIButton) {
         guard let key = sender.title(for: .normal) else { return }
-        draftText += key.lowercased()
+        draftText += key
+        KeyboardHaptics.keyPress()
         updateDraftDisplay()
+    }
+
+    @objc private func shiftTapped() {
+        isShiftEnabled.toggle()
+        KeyboardHaptics.keyPress()
+        updateShiftAppearance()
     }
 
     @objc private func spaceTapped() {
         draftText += " "
+        KeyboardHaptics.keyPress()
         updateDraftDisplay()
     }
 
     @objc private func backspaceTapped() {
         guard !draftText.isEmpty else { return }
         draftText.removeLast()
+        KeyboardHaptics.keyPress()
         updateDraftDisplay()
+    }
+
+    @objc private func returnTapped() {
+        textDocumentProxy.insertText("\n")
+        KeyboardHaptics.keyPress()
+    }
+
+    @objc private func globeTapped() {
+        KeyboardHaptics.action()
+        advanceToNextInputMode()
+    }
+
+    @objc private func swapLanguagesTapped() {
+        settings.swapLanguages()
+        KeyboardHaptics.action()
+        refreshFromSettings()
     }
 
     // MARK: - Context Menus
@@ -300,12 +419,17 @@ final class KeyboardViewController: UIInputViewController {
             showStatus("Enable Full Access in Settings → Keyboards")
             return
         }
+        guard !settings.languagesAreSame else {
+            showStatus("Swap languages — native and target are the same")
+            return
+        }
         guard let clipboardText = UIPasteboard.general.string,
               !clipboardText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             showStatus("Clipboard is empty")
             return
         }
 
+        KeyboardHaptics.action()
         setLoading(true, message: "Translating incoming…")
         Task { @MainActor in
             do {
@@ -325,7 +449,12 @@ final class KeyboardViewController: UIInputViewController {
             showStatus("Type a message first")
             return
         }
+        guard !settings.languagesAreSame else {
+            showStatus("Swap languages — native and target are the same")
+            return
+        }
 
+        KeyboardHaptics.action()
         setLoading(true, message: "Translating outgoing…")
         Task { @MainActor in
             do {
@@ -342,6 +471,8 @@ final class KeyboardViewController: UIInputViewController {
                 }
                 textDocumentProxy.insertText(result)
                 draftText = ""
+                isShiftEnabled = false
+                updateShiftAppearance()
                 updateDraftDisplay()
                 setLoading(false)
             } catch {

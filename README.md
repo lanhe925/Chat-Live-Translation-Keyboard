@@ -12,12 +12,15 @@ LinguaBridge/                 # Main SwiftUI app
   Products.storekit           # Local StoreKit testing config
 LinguaBridgeKeyboard/         # Custom Keyboard Extension (UIKit, <40 MB RAM)
 LinguaBridgeShared/           # Shared settings, keychain, translation engines
+LinguaBridgeTests/            # Unit tests (XCTest)
+backend/                      # Sample Node.js proxy for AI Premium tier
 ```
 
 ## Requirements
 
 - Xcode 15.4+
 - iOS 17.4+ (Apple Translation framework)
+- Node.js 18+ (for local backend proxy)
 - Apple Developer account (App Groups, Keychain Access Groups, keyboard extension)
 
 ## Translation Tiers
@@ -25,50 +28,49 @@ LinguaBridgeShared/           # Shared settings, keychain, translation engines
 | Tier | Engine | Features |
 |------|--------|----------|
 | **Free** | Apple `Translation` framework | On-device, offline, straight translation |
-| **AI Premium** | Backend proxy (`api.yourdomain.com`) | Tone, relationship context, 500K tokens/mo |
+| **AI Premium** | Backend proxy (`backend/`) | Tone, relationship context, 500K tokens/mo |
 | **BYOK** | Direct OpenAI / Anthropic / DeepSeek | User's API key in Keychain, full AI features |
 
 ## Getting Started
 
 1. Open `LinguaBridge.xcodeproj` in Xcode.
-2. Set your **Development Team** on both targets.
+2. Set your **Development Team** on all three targets (app, keyboard, tests).
 3. Register capabilities in Apple Developer Portal:
    - App Group: `group.com.linguabridge.shared`
    - Keychain Access Group: `com.linguabridge.ios.shared`
 4. Select the **LinguaBridge** scheme → Edit Scheme → Options → StoreKit Configuration → `Products.storekit`.
-5. Build and run on a **physical device** (keyboard extensions work best on device).
-6. Enable keyboard: **Settings → General → Keyboard → Keyboards → LinguaBridge → Allow Full Access**.
+5. Start the local backend (for AI Premium testing):
+   ```bash
+   cd backend && cp .env.example .env
+   # Add OPENAI_API_KEY to .env
+   npm install && npm start
+   ```
+6. Build and run on a **physical device** (keyboard extensions work best on device).
+7. Enable keyboard: **Settings → General → Keyboard → Keyboards → LinguaBridge → Allow Full Access**.
 
-## Implementation Status
+## Running Tests
 
-- [x] **Step 1:** Project & target setup, App Group
-- [x] **Step 2:** `SettingsManager`, `KeychainHelper`, shared models
-- [x] **Step 3:** `TranslationManager` with Free / AI Premium / BYOK engines
-- [x] **Step 4:** Keyboard UI (clipboard, QWERTY, tone/relationship, translate & insert)
-- [x] **Step 5:** Settings, StoreKit 2 subscription, onboarding flow
+In Xcode: **⌘U** or Product → Test. Tests cover settings, prompt building, engine factory routing, and translation manager logic.
+
+## Keyboard Features
+
+- **⇧ Shift** — toggle uppercase keys
+- **🌐 Globe** — switch to next keyboard
+- **↔ Swap** — swap native/target languages inline
+- **return** — insert newline into host app
+- Haptic feedback on key presses
+- Activity spinner during translation
 
 ## Backend (AI Premium)
 
-The `AIPaidTranslationEngine` expects a POST to `https://api.yourdomain.com/translate`:
+See [backend/README.md](backend/README.md). Default URL: `http://127.0.0.1:3000/translate` (configurable in Settings).
 
-```json
-// Request
-{
-  "text": "Hello",
-  "sourceLanguage": "en",
-  "targetLanguage": "es",
-  "tone": "casual",
-  "relationship": "friend"
-}
+## Implementation Status
 
-// Response
-{
-  "translatedText": "Hola",
-  "tokensUsed": 12
-}
-```
-
-Replace the `baseURL` in `AIPaidTranslationEngine.swift` with your server endpoint.
+- [x] Steps 1–5: Full app, keyboard, settings, subscriptions, onboarding
+- [x] Unit tests (`LinguaBridgeTests`)
+- [x] Sample Node.js translation proxy
+- [x] Keyboard enhancements (shift, globe, swap, haptics)
 
 ## License
 

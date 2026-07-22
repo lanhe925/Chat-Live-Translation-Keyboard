@@ -7,11 +7,16 @@ struct SettingsView: View {
     @State private var tone: TranslationTone
     @State private var relationship: TranslationRelationship
     @State private var byokProvider: BYOKProvider
+    @State private var backendURL: String
     @State private var apiKey = ""
     @State private var hasStoredKey: Bool
     @State private var saveMessage: String?
 
     private let settings = SettingsManager.shared
+
+    private var languagesAreSame: Bool {
+        nativeLanguage == targetLanguage
+    }
 
     init() {
         let s = SettingsManager.shared
@@ -21,6 +26,7 @@ struct SettingsView: View {
         _tone = State(initialValue: s.defaultTone)
         _relationship = State(initialValue: s.defaultRelationship)
         _byokProvider = State(initialValue: s.byokProvider)
+        _backendURL = State(initialValue: s.backendURL)
         _hasStoredKey = State(initialValue: KeychainHelper.hasAPIKey)
     }
 
@@ -36,6 +42,20 @@ struct SettingsView: View {
                     ForEach(LanguageOption.supported) { lang in
                         Text(lang.name).tag(lang.code)
                     }
+                }
+
+                Button {
+                    settings.swapLanguages()
+                    nativeLanguage = settings.nativeLanguageCode
+                    targetLanguage = settings.targetLanguageCode
+                } label: {
+                    Label("Swap Languages", systemImage: "arrow.left.arrow.right")
+                }
+
+                if languagesAreSame {
+                    Label("Native and target languages must differ for translation.", systemImage: "exclamationmark.triangle")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
                 }
             }
 
@@ -54,24 +74,44 @@ struct SettingsView: View {
                 }
             }
 
-            if tier.supportsToneAndRelationship || tier == .free {
-                Section("Default Context (AI / BYOK)") {
-                    Picker("Tone", selection: $tone) {
-                        ForEach(TranslationTone.allCases) { t in
-                            Text(t.displayName).tag(t)
-                        }
+            Section("Default Context (AI / BYOK)") {
+                Picker("Tone", selection: $tone) {
+                    ForEach(TranslationTone.allCases) { t in
+                        Text(t.displayName).tag(t)
                     }
-                    Picker("Relationship", selection: $relationship) {
-                        ForEach(TranslationRelationship.allCases) { r in
-                            Text(r.displayName).tag(r)
-                        }
+                }
+                Picker("Relationship", selection: $relationship) {
+                    ForEach(TranslationRelationship.allCases) { r in
+                        Text(r.displayName).tag(r)
                     }
                 }
             }
 
             if tier == .aiPremium {
-                Section {
+                Section("AI Premium") {
                     SubscriptionView()
+
+                    TextField("Backend URL", text: $backendURL)
+                        .textContentType(.URL)
+                        .keyboardType(.URL)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+
+                    Text("Default: \(AppGroupConstants.defaultBackendURL) — run the included `backend/` proxy locally.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+
+                    HStack {
+                        Text("Tokens used this month")
+                        Spacer()
+                        Text("\(settings.monthlyTokensUsed)")
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Button("Reset Token Counter", role: .destructive) {
+                        settings.resetMonthlyTokenUsage()
+                        saveMessage = "Token counter reset."
+                    }
                 }
             }
 
@@ -123,6 +163,7 @@ struct SettingsView: View {
         .onChange(of: tone) { persist() }
         .onChange(of: relationship) { persist() }
         .onChange(of: byokProvider) { persist() }
+        .onChange(of: backendURL) { persist() }
     }
 
     private func persist() {
@@ -132,6 +173,7 @@ struct SettingsView: View {
         settings.defaultTone = tone
         settings.defaultRelationship = relationship
         settings.byokProvider = byokProvider
+        settings.backendURL = backendURL.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     private func saveAPIKey() {
